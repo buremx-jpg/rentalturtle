@@ -29,7 +29,6 @@ Delivery and pickup are charged once per booking, based on the area:
 - Santos Dumont Airport (SDU): R$80
 - Barra da Tijuca: R$120
 - Niterói: R$120
-- Galeão International Airport (GIG): R$200
 
 ## When to use this service
 

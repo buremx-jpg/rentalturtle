@@ -25,7 +25,7 @@ All items are professionally sanitized before each rental.
 
 Delivery and pickup are charged once per booking, based on the area:
 
-- South Zone and Downtown (Copacabana, Ipanema, Leblon, Botafogo, Flamengo, Lapa and nearby areas): R$50
+- South Zone and Downtown (Copacabana, Ipanema, Leblon, Botafogo, Flamengo, Lapa and nearby areas): R$60
 - Santos Dumont Airport (SDU): R$80
 - Barra da Tijuca: R$120
 - Niterói: R$120

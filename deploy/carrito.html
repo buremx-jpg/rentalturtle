@@ -983,12 +983,13 @@ main:empty{flex:none !important;min-height:0 !important;}@media (max-width:768px
 </sc-if>
 <div>
 <label style="display:block;font-family:var(--font-body);font-weight:800;font-size:12px;color:var(--ink-500);margin-bottom:6px;">{{ t.deliveryTimeLabel }} <span style="color:var(--color-danger);">*</span></label>
-<input id="rt-f-delivery" onBlur="{{ blurDelivery }}" aria-invalid="{{ fe.delivery.aria }}" aria-describedby="rt-err-delivery" aria-required="true" type="time" value="{{ deliveryTime }}" onChange="{{ setDeliveryTime }}" step="60" style="width:100%;height:46px;border-radius:var(--radius-md);border:1.5px solid {{ fe.delivery.border }};background:var(--color-surface);padding:0 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-500);outline:none;box-sizing:border-box;"><sc-if value="{{ fe.delivery.show }}"><div id="rt-err-delivery" style="display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-family:var(--font-body);font-size:12px;font-weight:700;line-height:1.4;color:#D42C1F;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 17h.01"></path></svg><span>{{ fe.delivery.msg }}</span></div></sc-if>
+<input id="rt-f-delivery" onBlur="{{ blurDelivery }}" aria-invalid="{{ fe.delivery.aria }}" aria-describedby="rt-err-delivery" aria-required="true" type="time" value="{{ deliveryTime }}" onChange="{{ setDeliveryTime }}" step="60" min="08:00" max="20:00" style="width:100%;height:46px;border-radius:var(--radius-md);border:1.5px solid {{ fe.delivery.border }};background:var(--color-surface);padding:0 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-500);outline:none;box-sizing:border-box;"><sc-if value="{{ fe.delivery.show }}"><div id="rt-err-delivery" style="display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-family:var(--font-body);font-size:12px;font-weight:700;line-height:1.4;color:#D42C1F;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 17h.01"></path></svg><span>{{ fe.delivery.msg }}</span></div></sc-if>
 </div>
 <div>
 <label style="display:block;font-family:var(--font-body);font-weight:800;font-size:12px;color:var(--ink-500);margin-bottom:6px;">{{ t.pickupTimeLabel }} <span style="color:var(--color-danger);">*</span></label>
-<input id="rt-f-pickup" onBlur="{{ blurPickup }}" aria-invalid="{{ fe.pickup.aria }}" aria-describedby="rt-err-pickup" aria-required="true" type="time" value="{{ pickupTime }}" onChange="{{ setPickupTime }}" step="60" style="width:100%;height:46px;border-radius:var(--radius-md);border:1.5px solid {{ fe.pickup.border }};background:var(--color-surface);padding:0 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-500);outline:none;box-sizing:border-box;"><sc-if value="{{ fe.pickup.show }}"><div id="rt-err-pickup" style="display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-family:var(--font-body);font-size:12px;font-weight:700;line-height:1.4;color:#D42C1F;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 17h.01"></path></svg><span>{{ fe.pickup.msg }}</span></div></sc-if>
+<input id="rt-f-pickup" onBlur="{{ blurPickup }}" aria-invalid="{{ fe.pickup.aria }}" aria-describedby="rt-err-pickup" aria-required="true" type="time" value="{{ pickupTime }}" onChange="{{ setPickupTime }}" step="60" min="08:00" max="20:00" style="width:100%;height:46px;border-radius:var(--radius-md);border:1.5px solid {{ fe.pickup.border }};background:var(--color-surface);padding:0 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-500);outline:none;box-sizing:border-box;"><sc-if value="{{ fe.pickup.show }}"><div id="rt-err-pickup" style="display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-family:var(--font-body);font-size:12px;font-weight:700;line-height:1.4;color:#D42C1F;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 17h.01"></path></svg><span>{{ fe.pickup.msg }}</span></div></sc-if>
 </div>
+<div style="display:flex;align-items:center;gap:6px;margin-top:-6px;font-family:var(--font-body);font-size:12px;font-weight:700;line-height:1.4;color:var(--color-text-secondary);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ t.hoursHint }}</div>
 <div>
 <label style="display:block;font-family:var(--font-body);font-weight:800;font-size:12px;color:var(--ink-500);margin-bottom:6px;">{{ t.paymentLabel }} <span style="color:var(--color-danger);">*</span></label>
 <div id="rt-f-payment" tabIndex="-1" aria-invalid="{{ fe.payment.aria }}" aria-describedby="rt-err-payment" class="rt-pay-grid" role="radiogroup" aria-label="{{ t.paymentLabel }}" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
@@ -1106,7 +1107,7 @@ class Component extends DCLogic {
       desc:{"pt":"Para crianças de 15 a 36 kg que já não precisam de cadeirinha com cinto próprio. Pesa só 800 g e se prende ao carro com Isofix; se precisar, ajudamos a instalar na entrega.","en":"For children from 15 to 36 kg who no longer need a harnessed car seat. It weighs only 800 g and locks into the car with Isofix; we can help you install it at delivery.","es":"Para niños de 15 a 36 kg que ya no necesitan silla con arnés. Pesa solo 800 g y se ancla al coche con Isofix; si hace falta, te ayudamos a instalarlo en la entrega."} },
     { id:'cadeira', catKey:'refeicao', price:23, rating:4.6, reviews:57,
       name:{ pt:'Cadeira de alimentação', en:'High chair', es:'Trona' },
-      cardName:{ pt:'Cadeira de alimentação dobrável Burigotto', en:'Burigotto foldable high chair', es:'Trona plegable Burigotto' },
+      cardName:{ pt:'Cadeira de alimentação Yuupi', en:'Yuupi high chair', es:'Trona Yuupi' },
       desc:{ pt:'Cadeira alta e firme, com bandeja removível. Limpa fácil e já chega pronta pras refeições no apê ou hotel.', en:'Tall, sturdy high chair with a removable tray. Easy to clean and ready for mealtimes at your flat or hotel.', es:'Trona alta y firme, con bandeja extraíble. Se limpia fácil y llega lista para las comidas en el apartamento u hotel.' } },
     { id:'berco', catKey:'dormir', price:window.RT_PRECIOS.berco, rating:4.8, reviews:121,
       name:{ pt:'Berço de viagem', en:'Travel Crib', es:'Cuna de viaje' },
@@ -1188,39 +1189,35 @@ class Component extends DCLogic {
       ],
     },
     cadeira: {
-      model:'Prima Pappa Zero 3 Gold — Burigotto',
+      model:'Yuupi YA992',
       prosLabel:'Prós',
       longDesc:[
-        'A Cadeira de Refeição Prima Pappa Zero 3 Gold, da Burigotto, é uma cadeira premium que acompanha o crescimento do bebê do nascimento até os 36 meses (15 kg). Com encosto totalmente reclinável, também funciona como cadeira de descanso nos primeiros meses. Estrutura robusta, vários ajustes de altura e dobra compacta fazem dela uma opção ideal para famílias que buscam conforto, segurança e praticidade no dia a dia.',
+        'A Cadeira de Alimentação Yuupi (modelo YA992, verde) acompanha a criança dos 6 meses aos 3 anos, até 15 kg. Tem 6 posições de altura, entre 44 e 62 cm, para se ajustar a diferentes mesas de jantar, e encosto reclinável em 3 posições (110°, 135° e 155°). O arnês de 5 pontos mantém a criança segura no assento, as bandejas duplas saem para lavar e, fechada, a cadeira tem só 16 cm de espessura: fácil de guardar no apartamento ou no hotel.',
       ],
       pros:[
-        'Uso desde o nascimento graças ao encosto reclinável, que permite usá-la como cadeira de descanso.',
-        '7 posições de altura, adaptando-se a diferentes mesas e fases do crescimento.',
-        'Encosto reclinável em 5 posições para comer, descansar ou dormir com conforto.',
-        'Apoio para os pés regulável em 3 posições, para uma postura ergonômica durante o crescimento.',
-        'Bandeja dupla removível, com bandeja superior que pode ir à lava-louças para facilitar a limpeza.',
-        'Permite aproximar o bebê da mesa da família retirando a bandeja principal.',
-        'Arnês de segurança de 5 pontos com ajuste nos ombros e separador entre as pernas para mais proteção.',
-        'Dobra compacta, ideal para guardar quando não está em uso.',
-        'Materiais fáceis de limpar, perfeitos para o uso diário.',
-        'Design elegante e moderno, com acabamento premium na cor Gold.',
+        'Estrutura com 6 posições de altura entre 44 cm e 62 cm, que permite o ajuste a diferentes mesas de jantar.',
+        'Encosto com 3 posições de reclinado em 110°, 135° e 155° para adaptar a postura durante as refeições.',
+        'Arnês de 5 pontos que mantém a criança fixada ao assento durante todo o período de uso.',
+        'Design dobrável, com apenas 16 cm de espessura quando fechada, para guardar em espaços reduzidos.',
+        'Bandejas duplas removíveis e laváveis, que permitem a higienização completa após o uso.',
+        'Certificada pelo INMETRO (registro nº 005015/2026).',
       ],
       specs:[
-        { label:'Idade recomendada', value:'Do nascimento até 36 meses' },
+        { label:'Idade recomendada', value:'De 6 meses a 3 anos' },
         { label:'Peso máximo', value:'15 kg' },
-        { label:'Função', value:'Cadeira de descanso + alimentação' },
-        { label:'Ajuste de altura', value:'7 posições' },
-        { label:'Reclínio do encosto', value:'5 posições' },
-        { label:'Apoio para os pés', value:'3 posições' },
-        { label:'Bandeja', value:'Dupla, removível e regulável; superior lavável na lava-louças' },
-        { label:'Arnês', value:'Segurança de 5 pontos com ajuste nos ombros' },
-        { label:'Separador entre as pernas', value:'Sim' },
-        { label:'Dobra compacta', value:'Sim' },
-        { label:'Peso do produto', value:'8,4 kg' },
-        { label:'Dimensões aberta', value:'104 × 56 × 78 cm (A × L × P)' },
-        { label:'Dimensões dobrada', value:'123 × 56 × 39 cm (A × L × P)' },
-        { label:'Certificação', value:'INMETRO nº 007131/2014' },
-        { label:'Marca', value:'Burigotto' },
+        { label:'Altura máxima', value:'102 cm' },
+        { label:'Ajuste de altura', value:'6 posições (44 a 62 cm)' },
+        { label:'Reclínio do encosto', value:'3 posições (110°, 135° e 155°)' },
+        { label:'Arnês', value:'5 pontos' },
+        { label:'Bandeja', value:'Dupla, removível e lavável' },
+        { label:'Dobrável', value:'Sim, 16 cm de espessura fechada' },
+        { label:'Largura', value:'54 cm' },
+        { label:'Comprimento', value:'74 cm' },
+        { label:'Peso do produto', value:'6,25 kg' },
+        { label:'Cor', value:'Verde' },
+        { label:'Modelo', value:'YA992' },
+        { label:'Certificação', value:'INMETRO nº 005015/2026' },
+        { label:'Marca', value:'Yuupi' },
       ],
     },
     berco: {
@@ -1421,67 +1418,59 @@ class Component extends DCLogic {
     },
     cadeira: {
       en: {
-        longDesc:['The Prima Pappa Zero 3 Gold high chair by Burigotto is a premium chair that grows with your baby from birth to 36 months (15 kg). With a fully reclining backrest, it also works as a recliner in the first months. A sturdy frame, several height settings and a compact fold make it an ideal choice for families looking for comfort, safety and everyday convenience.'],
+        longDesc:['The Yuupi high chair (model YA992, green) is for children from 6 months to 3 years, up to 15 kg. It has 6 height positions, from 44 to 62 cm, to fit different dining tables, and a backrest that reclines in 3 positions (110\u00B0, 135\u00B0 and 155\u00B0). The 5-point harness keeps your child secure in the seat, the double trays come off for washing and, folded, the chair is just 16 cm thick: easy to store in your flat or hotel room.'],
         pros:[
-          'Usable from birth thanks to the reclining backrest, which lets you use it as a recliner.',
-          '7 height positions, adapting to different tables and growth stages.',
-          'Backrest reclining in 5 positions to eat, rest or sleep comfortably.',
-          'Footrest adjustable in 3 positions, for an ergonomic posture as your child grows.',
-          'Removable double tray, with a top tray that\u2019s dishwasher-safe for easy cleaning.',
-          'Lets you bring baby up to the family table by removing the main tray.',
-          '5-point safety harness with shoulder adjustment and a crotch divider for extra protection.',
-          'Compact fold, ideal for storing when not in use.',
-          'Easy-to-clean materials, perfect for daily use.',
-          'Elegant, modern design with a premium finish in Gold.',
+          'Frame with 6 height positions between 44 cm and 62 cm, so it fits different dining tables.',
+          'Backrest with 3 recline positions at 110\u00B0, 135\u00B0 and 155\u00B0 to adjust posture during meals.',
+          '5-point harness that keeps your child secure in the seat the whole time.',
+          'Foldable design, just 16 cm thick when closed, for storing in small spaces.',
+          'Removable, washable double trays for a thorough clean after each use.',
+          'INMETRO certified (registration no. 005015/2026).',
         ],
         specs:[
-          { label:'Recommended age', value:'From birth to 36 months' },
+          { label:'Recommended age', value:'6 months to 3 years' },
           { label:'Max weight', value:'15 kg' },
-          { label:'Function', value:'Recliner + feeding chair' },
-          { label:'Height adjustment', value:'7 positions' },
-          { label:'Backrest recline', value:'5 positions' },
-          { label:'Footrest', value:'3 positions' },
-          { label:'Tray', value:'Double, removable and adjustable; top tray dishwasher-safe' },
-          { label:'Harness', value:'5-point safety with shoulder adjustment' },
-          { label:'Crotch divider', value:'Yes' },
-          { label:'Compact fold', value:'Yes' },
-          { label:'Product weight', value:'8.4 kg' },
-          { label:'Open dimensions', value:'104 \u00D7 56 \u00D7 78 cm (H \u00D7 W \u00D7 D)' },
-          { label:'Folded dimensions', value:'123 \u00D7 56 \u00D7 39 cm (H \u00D7 W \u00D7 D)' },
-          { label:'Certification', value:'INMETRO no. 007131/2014' },
-          { label:'Brand', value:'Burigotto' },
+          { label:'Maximum height', value:'102 cm' },
+          { label:'Height adjustment', value:'6 positions (44 to 62 cm)' },
+          { label:'Backrest recline', value:'3 positions (110\u00B0, 135\u00B0 and 155\u00B0)' },
+          { label:'Harness', value:'5-point' },
+          { label:'Tray', value:'Double, removable and washable' },
+          { label:'Foldable', value:'Yes, 16 cm thick when folded' },
+          { label:'Width', value:'54 cm' },
+          { label:'Length', value:'74 cm' },
+          { label:'Product weight', value:'6.25 kg' },
+          { label:'Colour', value:'Green' },
+          { label:'Model', value:'YA992' },
+          { label:'Certification', value:'INMETRO no. 005015/2026' },
+          { label:'Brand', value:'Yuupi' },
         ],
       },
       es: {
-        longDesc:['La trona Prima Pappa Zero 3 Gold, de Burigotto, es una trona premium que acompa\u00F1a el crecimiento del beb\u00E9 desde el nacimiento hasta los 36 meses (15 kg). Con respaldo totalmente reclinable, tambi\u00E9n funciona como hamaca de descanso en los primeros meses. Su estructura robusta, sus varios ajustes de altura y su plegado compacto la convierten en una opci\u00F3n ideal para familias que buscan comodidad, seguridad y practicidad en el d\u00EDa a d\u00EDa.'],
+        longDesc:['La trona Yuupi (modelo YA992, verde) es para ni\u00F1os de 6 meses a 3 a\u00F1os, hasta 15 kg. Tiene 6 posiciones de altura, entre 44 y 62 cm, para adaptarse a distintas mesas, y respaldo reclinable en 3 posiciones (110\u00B0, 135\u00B0 y 155\u00B0). El arn\u00E9s de 5 puntos mantiene al ni\u00F1o seguro en el asiento, las bandejas dobles se quitan para lavarlas y, plegada, la trona mide solo 16 cm de grosor: f\u00E1cil de guardar en el apartamento o el hotel.'],
         pros:[
-          'Uso desde el nacimiento gracias al respaldo reclinable, que permite usarla como hamaca de descanso.',
-          '7 posiciones de altura, adapt\u00E1ndose a diferentes mesas y etapas del crecimiento.',
-          'Respaldo reclinable en 5 posiciones para comer, descansar o dormir con comodidad.',
-          'Reposapi\u00E9s regulable en 3 posiciones, para una postura ergon\u00F3mica durante el crecimiento.',
-          'Bandeja doble extra\u00EDble, con bandeja superior apta para lavavajillas para facilitar la limpieza.',
-          'Permite acercar al beb\u00E9 a la mesa familiar retirando la bandeja principal.',
-          'Arn\u00E9s de seguridad de 5 puntos con ajuste en los hombros y separador entre las piernas para mayor protecci\u00F3n.',
-          'Plegado compacto, ideal para guardar cuando no est\u00E1 en uso.',
-          'Materiales f\u00E1ciles de limpiar, perfectos para el uso diario.',
-          'Dise\u00F1o elegante y moderno, con acabado premium en color Gold.',
+          'Estructura con 6 posiciones de altura entre 44 cm y 62 cm, que permite ajustarla a distintas mesas.',
+          'Respaldo con 3 posiciones de reclinado a 110\u00B0, 135\u00B0 y 155\u00B0 para adaptar la postura durante las comidas.',
+          'Arn\u00E9s de 5 puntos que mantiene al ni\u00F1o sujeto al asiento durante todo el uso.',
+          'Dise\u00F1o plegable, de solo 16 cm de grosor cerrada, para guardarla en espacios reducidos.',
+          'Bandejas dobles extra\u00EDbles y lavables, que permiten una limpieza completa despu\u00E9s de cada uso.',
+          'Certificada por el INMETRO (registro n\u00BA 005015/2026).',
         ],
         specs:[
-          { label:'Edad recomendada', value:'Desde el nacimiento hasta 36 meses' },
+          { label:'Edad recomendada', value:'De 6 meses a 3 a\u00F1os' },
           { label:'Peso m\u00E1ximo', value:'15 kg' },
-          { label:'Funci\u00F3n', value:'Hamaca de descanso + trona' },
-          { label:'Ajuste de altura', value:'7 posiciones' },
-          { label:'Reclinado del respaldo', value:'5 posiciones' },
-          { label:'Reposapi\u00E9s', value:'3 posiciones' },
-          { label:'Bandeja', value:'Doble, extra\u00EDble y regulable; superior apta para lavavajillas' },
-          { label:'Arn\u00E9s', value:'Seguridad de 5 puntos con ajuste en los hombros' },
-          { label:'Separador entre las piernas', value:'S\u00ED' },
-          { label:'Plegado compacto', value:'S\u00ED' },
-          { label:'Peso del producto', value:'8,4 kg' },
-          { label:'Dimensiones abierta', value:'104 \u00D7 56 \u00D7 78 cm (Al \u00D7 An \u00D7 Pr)' },
-          { label:'Dimensiones plegada', value:'123 \u00D7 56 \u00D7 39 cm (Al \u00D7 An \u00D7 Pr)' },
-          { label:'Certificaci\u00F3n', value:'INMETRO n\u00BA 007131/2014' },
-          { label:'Marca', value:'Burigotto' },
+          { label:'Altura m\u00E1xima', value:'102 cm' },
+          { label:'Ajuste de altura', value:'6 posiciones (44 a 62 cm)' },
+          { label:'Reclinado del respaldo', value:'3 posiciones (110\u00B0, 135\u00B0 y 155\u00B0)' },
+          { label:'Arn\u00E9s', value:'5 puntos' },
+          { label:'Bandeja', value:'Doble, extra\u00EDble y lavable' },
+          { label:'Plegable', value:'S\u00ED, 16 cm de grosor plegada' },
+          { label:'Ancho', value:'54 cm' },
+          { label:'Largo', value:'74 cm' },
+          { label:'Peso del producto', value:'6,25 kg' },
+          { label:'Color', value:'Verde' },
+          { label:'Modelo', value:'YA992' },
+          { label:'Certificaci\u00F3n', value:'INMETRO n\u00BA 005015/2026' },
+          { label:'Marca', value:'Yuupi' },
         ],
       },
     },
@@ -1933,6 +1922,7 @@ class Component extends DCLogic {
   setLocNumber = (e) => this.setState({ locNumber: e.target.value });
   setLocApt = (e) => this.setState({ locApt: e.target.value });
   setDeliveryTime = (e) => this.setState({ deliveryTime: e.target.value });
+  hrOk = (v) => /^([01]\d|2[0-3]):[0-5]\d/.test(v||'') && v >= '08:00' && v <= '20:00'; // entregas e recolhidas só das 8h às 20h
   setPickupTime = (e) => this.setState({ pickupTime: e.target.value });
   setPaymentMethod = (val) => this.setState({ paymentMethod: val });
   payLabel = (v, lng) => { const m={'Visa/Mastercard':['Cartão (Visa/Mastercard)','Card (Visa/Mastercard)','Tarjeta (Visa/Mastercard)'],'Efectivo':['Dinheiro (reais)','Cash (BRL)','Efectivo (reales)']}; const a=m[v]; if(!a) return v||''; return lng==='en'?a[1]:(lng==='es'?a[2]:a[0]); };
@@ -2056,13 +2046,13 @@ class Component extends DCLogic {
       ...(this.state.sameRecv === false ? [ { k:'rname', label:L('Nome de quem recebe','Recipient\u2019s first name','Nombre de quien recibe'), ok:!!(this.state.recvName||'').trim() }, { k:'rsurname', label:L('Sobrenome de quem recebe','Recipient\u2019s last name','Apellido de quien recibe'), ok:!!(this.state.recvSurname||'').trim() }, { k:'rphone', label:L('Telefone de quem recebe','Recipient\u2019s phone','Teléfono de quien recibe'), ok:this.recvPhoneOk(this.state.recvPhone), msg:(this.state.recvPhone||'').trim() ? L('Informe um telefone válido com código do país e DDD (ex. +55 21 99999-9999)','Enter a valid phone number with country and area code (e.g. +55 21 99999-9999)','Introduce un teléfono válido con prefijo de país y de zona (ej. +55 21 99999-9999)') : null } ] : []),
       { k:'zone', lk:'zoneLabel', ok:!!zona },
       ...(isDep ? [] : isAirport ? [ { k:'flight', lk:'flightNumLabel', ok:!!(this.state.flightNumber||'').trim() }, { k:'airline', lk:'airlineLabel', ok:!!(this.state.airline||'').trim() } ] : [ { k:'locref', lk:'locRefLabel', ok:locOk }, ...(this.state.locationType==='Hotel' ? [] : [ { k:'locnum', label:L('Número da rua','Street number','Número de la calle'), ok:!!(this.state.locNumber||'').trim() }, { k:'locapt', label:L('Apartamento','Apartment','Piso'), ok:!!(this.state.locApt||'').trim() } ]) ]),
-      { k:'delivery', lk:'deliveryTimeLabel', ok:!!deliveryTime },
-      { k:'pickup', lk:'pickupTimeLabel', ok:!!pickupTime },
+      { k:'delivery', lk:'deliveryTimeLabel', ok:!!deliveryTime && this.hrOk(deliveryTime), now:!!deliveryTime, msg: deliveryTime && !this.hrOk(deliveryTime) ? L('Entregas e recolhidas só das 8h às 20h','Deliveries and pickups only from 8am to 8pm','Entregas y recogidas solo de 8h a 20h') : undefined },
+      { k:'pickup', lk:'pickupTimeLabel', ok:!!pickupTime && this.hrOk(pickupTime), now:!!pickupTime, msg: pickupTime && !this.hrOk(pickupTime) ? L('Entregas e recolhidas só das 8h às 20h','Deliveries and pickups only from 8am to 8pm','Entregas y recogidas solo de 8h a 20h') : undefined },
       { k:'payment', lk:'paymentLabel', ok:!!paymentMethod },
       { k:'referral', lk:'referralLabel', ok:!!referralSource },
     ];
     const __missing = __F.filter(x=>!x.ok);
-    const fe = {}; ['name','surname','email','phone','country','rname','rsurname','rphone','zone','locref','locnum','locapt','flight','airline','delivery','pickup','payment','referral'].forEach(k=>{ const x=__F.find(y=>y.k===k); const sh=!!(x && !x.ok && (__ft[k]||__all)); fe[k]={ show:sh, msg: x ? (x.msg||__reqMsg) : '', aria: sh?'true':'false', border: sh?'#D92D20':'var(--color-border)' }; });
+    const fe = {}; ['name','surname','email','phone','country','rname','rsurname','rphone','zone','locref','locnum','locapt','flight','airline','delivery','pickup','payment','referral'].forEach(k=>{ const x=__F.find(y=>y.k===k); const sh=!!(x && !x.ok && (__ft[k]||__all||x.now)); fe[k]={ show:sh, msg: x ? (x.msg||__reqMsg) : '', aria: sh?'true':'false', border: sh?'#D92D20':'var(--color-border)' }; });
     const canContinue = !cartTooLong && __missing.length===0;
     const __rv = this.recvInfo(L, __ph);
     const custLine = L('Nome: ','Name: ','Nombre: ')+customerName.trim()+'\n'+L('Sobrenome: ','Surname: ','Apellido: ')+customerSurname.trim()+'\nE-mail: '+customerEmail.trim()+'\n'+L('País de origem: ','Country of origin: ','País de origen: ')+customerCountry.trim()+'\n'+L('Telefone: ','Phone: ','Teléfono: ')+__ph.full+'\n'+__rv.text;
@@ -2189,7 +2179,7 @@ class Component extends DCLogic {
       locEnderecoLabel:L('Endereço','Address','Dirección'),
       locHotelLabel:L('Hotel','Hotel','Hotel'),
       deliveryTimeLabel:L('Horário de entrega','Delivery time','Hora de entrega'),
-      pickupTimeLabel:L('Horário de recolhida','Pickup time','Hora de recogida'),
+      pickupTimeLabel:L('Horário de recolhida','Pickup time','Hora de recogida'), hoursHint:L('Entregas e recolhidas das 8h às 20h','Deliveries and pickups from 8am to 8pm','Entregas y recogidas de 8h a 20h'),
       paymentLabel:L('Forma de pagamento preferida','Preferred payment method','Forma de pago preferida'),
       referralLabel:L('Como nos conheceu','How you found us','Cómo nos conociste'),
       referralPlaceholder:L('Selecione uma opção','Select an option','Selecciona una opción'),
@@ -2266,8 +2256,8 @@ class Component extends DCLogic {
     if (!zona) missingFieldsList.push({ key:'zone', label:t.zoneLabel });
     if (!locOk) missingFieldsList.push({ key:'loc', label:t.locRefLabel });
     if (!flightOk) missingFieldsList.push({ key:'flight', label:t.flightNumLabel+' / '+t.airlineLabel });
-    if (!deliveryTime) missingFieldsList.push({ key:'delivery', label:t.deliveryTimeLabel });
-    if (!pickupTime) missingFieldsList.push({ key:'pickup', label:t.pickupTimeLabel });
+    if (!deliveryTime || !this.hrOk(deliveryTime)) missingFieldsList.push({ key:'delivery', label:t.deliveryTimeLabel });
+    if (!pickupTime || !this.hrOk(pickupTime)) missingFieldsList.push({ key:'pickup', label:t.pickupTimeLabel });
     if (!paymentMethod) missingFieldsList.push({ key:'payment', label:t.paymentLabel });
     if (!referralSource) missingFieldsList.push({ key:'referral', label:t.referralLabel });
 

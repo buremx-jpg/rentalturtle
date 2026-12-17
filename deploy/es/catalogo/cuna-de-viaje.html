@@ -842,12 +842,13 @@ a{color:inherit;}
 </div>
 <div>
 <label style="display:block;font-family:var(--font-body);font-weight:800;font-size:12px;color:var(--ink-500);margin-bottom:6px;">Hora de entrega <span style="color:var(--color-danger);">*</span></label>
-<input style="width:100%;height:46px;border-radius:var(--radius-md);border:1.5px solid var(--color-border);background:var(--color-surface);padding:0 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-500);outline:none;box-sizing:border-box;" id="rt-f-delivery" aria-invalid="false" aria-describedby="rt-err-delivery" aria-required="true" type="time" value="" step="60"><div data-if="fe.delivery.show" style="display:none"><div style="display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-family:var(--font-body);font-size:12px;font-weight:700;line-height:1.4;color:#D42C1F;" id="rt-err-delivery"><svg style="flex:0 0 auto;margin-top:1px;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 17h.01"></path></svg><span>Este campo es obligatorio</span></div></div>
+<input style="width:100%;height:46px;border-radius:var(--radius-md);border:1.5px solid var(--color-border);background:var(--color-surface);padding:0 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-500);outline:none;box-sizing:border-box;" id="rt-f-delivery" aria-invalid="false" aria-describedby="rt-err-delivery" aria-required="true" type="time" value="" step="60" min="08:00" max="20:00"><div data-if="fe.delivery.show" style="display:none"><div style="display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-family:var(--font-body);font-size:12px;font-weight:700;line-height:1.4;color:#D42C1F;" id="rt-err-delivery"><svg style="flex:0 0 auto;margin-top:1px;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 17h.01"></path></svg><span data-b="fe.delivery.msg">Este campo es obligatorio</span></div></div>
 </div>
 <div>
 <label style="display:block;font-family:var(--font-body);font-weight:800;font-size:12px;color:var(--ink-500);margin-bottom:6px;">Hora de recogida <span style="color:var(--color-danger);">*</span></label>
-<input style="width:100%;height:46px;border-radius:var(--radius-md);border:1.5px solid var(--color-border);background:var(--color-surface);padding:0 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-500);outline:none;box-sizing:border-box;" id="rt-f-pickup" aria-invalid="false" aria-describedby="rt-err-pickup" aria-required="true" type="time" value="" step="60"><div data-if="fe.pickup.show" style="display:none"><div style="display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-family:var(--font-body);font-size:12px;font-weight:700;line-height:1.4;color:#D42C1F;" id="rt-err-pickup"><svg style="flex:0 0 auto;margin-top:1px;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 17h.01"></path></svg><span>Este campo es obligatorio</span></div></div>
+<input style="width:100%;height:46px;border-radius:var(--radius-md);border:1.5px solid var(--color-border);background:var(--color-surface);padding:0 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-500);outline:none;box-sizing:border-box;" id="rt-f-pickup" aria-invalid="false" aria-describedby="rt-err-pickup" aria-required="true" type="time" value="" step="60" min="08:00" max="20:00"><div data-if="fe.pickup.show" style="display:none"><div style="display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-family:var(--font-body);font-size:12px;font-weight:700;line-height:1.4;color:#D42C1F;" id="rt-err-pickup"><svg style="flex:0 0 auto;margin-top:1px;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 17h.01"></path></svg><span data-b="fe.pickup.msg">Este campo es obligatorio</span></div></div>
 </div>
+<div style="display:flex;align-items:center;gap:6px;margin-top:-6px;font-family:var(--font-body);font-size:12px;font-weight:700;line-height:1.4;color:var(--color-text-secondary);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Entregas y recogidas de 8h a 20h</div>
 <div>
 <label style="display:block;font-family:var(--font-body);font-weight:800;font-size:12px;color:var(--ink-500);margin-bottom:6px;">Forma de pago preferida <span style="color:var(--color-danger);">*</span></label>
 <div class="rt-pay-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;" id="rt-f-payment" tabindex="-1" aria-invalid="false" aria-describedby="rt-err-payment" role="radiogroup" aria-label="Forma de pago preferida">
@@ -1082,13 +1083,14 @@ a{color:inherit;}
     var total = money(items.length ? (gross - disc + fee) : 0);
     var ph = phoneInfo(), req = L('Este campo é obrigatório', 'This field is required', 'Este campo es obligatorio');
     var em = fv('email').trim(), emOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em), phLbl = L('Telefone / WhatsApp', 'Phone / WhatsApp', 'Teléfono / WhatsApp'), cn = nm(ph.c);
+    var hrF = function (k) { var v = fv(k), ok = /^([01]\d|2[0-3]):[0-5]\d/.test(v || '') && v >= '08:00' && v <= '20:00'; return { k: k, ok: !!v && ok, now: !!v, msg: v && !ok ? L('Entregas e recolhidas só das 8h às 20h', 'Deliveries and pickups only from 8am to 8pm', 'Entregas y recogidas solo de 8h a 20h') : '' }; }; // entregas e recolhidas só das 8h às 20h
     var F = [
       { k: 'name', ok: !!fv('name').trim() }, { k: 'surname', ok: !!fv('surname').trim() },
       { k: 'email', ok: emOk, msg: em ? L('Informe um e-mail válido (ex. nome@email.com)', 'Enter a valid email (e.g. name@email.com)', 'Introduce un email válido (ej. nombre@correo.com)') : req },
       { k: 'phone', label: ph.empty ? phLbl : phLbl + L(': o número não corresponde ao prefixo selecionado (', ': the number doesn\u2019t match the selected country code (', ': el número no coincide con el prefijo seleccionado (') + cn + ' +' + ph.c.dial + ')', ok: ph.valid },
       { k: 'country', ok: !!fv('country').trim() }
     ].concat(recvF(), [{ k: 'zone', ok: !!z }]).concat(isDep ? [] : isAir ? [{ k: 'flight', ok: !!fv('flight').trim() }, { k: 'airline', ok: !!fv('airline').trim() }] : [{ k: 'locref', ok: !!(ps.loc && fv('locref').trim()) }].concat(ps.loc === 'Hotel' ? [] : [{ k: 'locnum', label: L('Número da rua', 'Street number', 'Número de la calle'), ok: !!fv('locnum').trim() }, { k: 'locapt', label: L('Apartamento', 'Apartment', 'Piso'), ok: !!fv('locapt').trim() }]))
-     .concat([{ k: 'delivery', ok: !!fv('delivery') }, { k: 'pickup', ok: !!fv('pickup') }, { k: 'payment', ok: !!ps.pay }, { k: 'referral', ok: !!fv('referral') }]);
+     .concat([hrF('delivery'), hrF('pickup'), { k: 'payment', ok: !!ps.pay }, { k: 'referral', ok: !!fv('referral') }]);
     var missing = F.filter(function (x) { return !x.ok; });
     return { items: items, tooLong: tooLong, gross: gross, pct: pct, disc: disc, raw3: raw3, dur: dur, z: z, fee: fee, isAir: isAir, isDep: isDep, total: total, ph: ph, req: req, F: F, missing: missing, can: !tooLong && missing.length === 0 };
   }
@@ -1129,10 +1131,11 @@ a{color:inherit;}
     }
     // validação
     ['name', 'surname', 'email', 'country', 'rname', 'rsurname', 'rphone', 'zone', 'locref', 'locnum', 'locapt', 'flight', 'airline', 'delivery', 'pickup', 'payment', 'referral'].forEach(function (k) {
-      var x = R.F.find(function (y) { return y.k === k; }), sh = !!(x && !x.ok && (ps.touched[k] || ps.all));
+      var x = R.F.find(function (y) { return y.k === k; }), sh = !!(x && !x.ok && (ps.touched[k] || ps.all || x.now));
       setIf('fe.' + k + '.show', sh, null, r);
       var el = r.querySelector('#rt-f-' + k); if (el) { el.setAttribute('aria-invalid', sh ? 'true' : 'false'); if (k !== 'payment') el.style.borderColor = sh ? '#D92D20' : 'var(--color-border)'; }
       if (k === 'email') bind('fe.email.msg', x ? (x.msg || R.req) : '', r);
+      if (k === 'delivery' || k === 'pickup') bind('fe.' + k + '.msg', x ? (x.msg || R.req) : '', r);
       if (k === 'rphone') bind('fe.rphone.msg', x ? (x.msg || R.req) : '', r);
     });
     setIf('recvOpen', !sameRecv(), null, r); setIf('canSend', R.can, null, r); setIf('cannotSend', !R.can, null, r);

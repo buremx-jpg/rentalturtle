@@ -1,12 +1,19 @@
 /es/index.html  /es/  301
 /en/index.html  /en/  301
 
-# Direcciones parecidas al Pack y prefijo /pt/ (2026-11)
-/pack                 /pack-desconto       301
-/packs                /pack-desconto       301
-/desconto             /pack-desconto       301
-/pack-descuento       /es/pack-descuento   301
-/pack-discount        /en/pack-discount    301
+# Kit Família (antes Pack Desconto, 2026-12): URLs antiguas y parecidas
+/pack-desconto            /kit-familia         301
+/pack-desconto.html       /kit-familia         301
+/es/pack-descuento        /es/kit-familia      301
+/es/pack-descuento.html   /es/kit-familia      301
+/en/pack-discount         /en/family-kit       301
+/en/pack-discount.html    /en/family-kit       301
+/pack                     /kit-familia         301
+/packs                    /kit-familia         301
+/desconto                 /kit-familia         301
+/kit                      /kit-familia         301
+/pack-descuento           /es/kit-familia      301
+/pack-discount            /en/family-kit       301
 /pt/*                 /:splat              301
 
 # Redirigir variables de plantilla sin resolver a catálogos correspondientes

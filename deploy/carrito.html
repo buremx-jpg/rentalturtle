@@ -213,7 +213,7 @@ main:empty{flex:none !important;min-height:0 !important;}@media (max-width:768px
 </div>
 <nav class="rt-nav-desktop" style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-left:12px;">
 <a onClick="{{ firstNavItem.onClick }}" style="font-family:var(--font-body);font-weight:700;font-size:14px;color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap;transition:color var(--dur-fast) var(--ease-out);" style-hover="color:var(--green-50);">{{ firstNavItem.label }}</a>
-<a href="/pack-desconto" style="display:inline-flex;align-items:center;height:40px;box-sizing:border-box;font-family:var(--font-body);font-weight:700;font-size:14px;color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.30);transition:background var(--dur-fast) var(--ease-out);" style-hover="background:rgba(255,255,255,.25);">Pack Desconto</a>
+<a href="/kit-familia" style="display:inline-flex;align-items:center;height:40px;box-sizing:border-box;font-family:var(--font-body);font-weight:700;font-size:14px;color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.30);transition:background var(--dur-fast) var(--ease-out);" style-hover="background:rgba(255,255,255,.25);">Kit Família</a>
 <sc-for list="{{ restNavItems }}" as="n" hint-placeholder-count="5">
 <a onClick="{{ n.onClick }}" style="font-family:var(--font-body);font-weight:700;font-size:14px;color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap;transition:color var(--dur-fast) var(--ease-out);" style-hover="color:var(--green-50);">{{ n.label }}</a>
 </sc-for>
@@ -263,7 +263,7 @@ main:empty{flex:none !important;min-height:0 !important;}@media (max-width:768px
 <sc-if value="{{ mobileMenuOpen }}">
 <div class="rt-mobile-nav" style="background:var(--color-surface);border-bottom:1px solid var(--color-border);box-shadow:var(--shadow-md);padding:14px var(--container-pad) 18px;display:flex;flex-direction:column;gap:2px;">
 <a onClick="{{ firstNavItem.onClick }}" style="font-family:var(--font-body);font-weight:700;font-size:16px;color:var(--ink-500);text-decoration:none;cursor:pointer;padding:12px 4px;border-bottom:1px solid var(--color-border);">{{ firstNavItem.label }}</a>
-<a href="/pack-desconto" style="font-family:var(--font-body);font-weight:700;font-size:16px;color:var(--ink-500);text-decoration:none;cursor:pointer;padding:10px 14px;border-radius:20px;background:var(--green-50);border:1px solid var(--green-100);text-align:center;">Pack Desconto</a>
+<a href="/kit-familia" style="font-family:var(--font-body);font-weight:700;font-size:16px;color:var(--ink-500);text-decoration:none;cursor:pointer;padding:10px 14px;border-radius:20px;background:var(--green-50);border:1px solid var(--green-100);text-align:center;">Kit Família</a>
 <sc-for list="{{ restNavItems }}" as="n" hint-placeholder-count="5">
 <a onClick="{{ n.onClick }}" style="font-family:var(--font-body);font-weight:700;font-size:16px;color:var(--ink-500);text-decoration:none;cursor:pointer;padding:12px 4px;border-bottom:1px solid var(--color-border);">{{ n.label }}</a>
 </sc-for>
@@ -1140,7 +1140,7 @@ class Component extends DCLogic {
   r2(n){ return Math.round((n||0)*100)/100; }
   tierPrice(id, daily, d){ if (d>this.MAX_ONLINE_DAYS) return null; d=Math.max(3,d); const s=this.PRICES_3_7[id], t=this.TOPES[id]; if(!s||!t) return Math.round(daily*d); if(d<=7) return s[d-3]; if(this.PLUS10&&this.PLUS10[id]) return t[0]+(d-7)*10; if(d<14) return Math.min(t[0]+(d-7)*6, t[1]); if(d===14) return t[1]; if(d<21) return Math.min(t[1]+(d-14)*6, t[2]); return t[2]; }
   money(n, lng){ const v=this.r2(n); if(Number.isInteger(v)) return String(v); const x=v.toFixed(2); return lng==='en'?x:x.replace('.',','); }
-  packPctFor(n){ return n>=4?15:n===3?10:n===2?5:0; }
+  packPctFor(n){ return n>=500?5:0; }
 
   DETAILS = {
     'carrinho-cheerio': {"model":{"pt":"Compacto com fechamento automático · do nascimento até 15 kg","es":"Compacto con plegado automático · desde el nacimiento hasta 15 kg","en":"Compact with automatic fold · from birth up to 15 kg"},"prosTitle":{"pt":"Vantagens","es":"Ventajas","en":"Why families like it"},"longDesc":{"pt":["Fechamento automático: fecha com um gesto e fica com 53 × 44 × 25 cm.","Do nascimento até 15 kg, com cinto de 5 pontos regulável.","Encosto reclinável para o bebê dormir durante o passeio.","4 rodas com amortecedor e freio traseiro unificado.","Capota extensível e impermeável com proteção UV50+.","Barra de proteção removível e cesto porta-objetos.","Inclui capa de chuva e bolsa para transporte.","Certificado pelo INMETRO, nº 001435/2022.","Higienizamos depois de cada locação.","Nota da Rental Turtle: ideal para passear pela orla e andar de táxi ou Uber: pesa 8,25 kg e fechado mede 53 × 44 × 25 cm. Aguenta até 15 kg; se o seu filho pesar mais, fale com a gente no WhatsApp e indicamos outra opção."],"es":["Plegado automático: se cierra con un gesto y queda en 53 × 44 × 25 cm.","Desde el nacimiento hasta 15 kg, con arnés de 5 puntos regulable.","Respaldo reclinable para que el bebé duerma durante el paseo.","4 ruedas con amortiguación y freno trasero unificado.","Capota extensible e impermeable con protección UV50+.","Barra de protección extraíble y cesta para las cosas.","Incluye protector de lluvia y bolsa de transporte.","Certificado por INMETRO, nº 001435/2022.","Lo higienizamos después de cada alquiler.","Nota de Rental Turtle: ideal para pasear por la orla y moverse en taxi o Uber: pesa 8,25 kg y plegado mide 53 × 44 × 25 cm. Aguanta hasta 15 kg; si tu hijo pesa más, escríbenos por WhatsApp y te recomendamos otra opción."],"en":["Automatic fold: closes in one move and packs down to 53 × 44 × 25 cm.","From birth up to 15 kg, with an adjustable 5-point harness.","Reclining backrest so your baby can sleep on the go.","4 wheels with suspension and a unified rear brake.","Extendable, waterproof canopy with UV50+ protection.","Removable bumper bar and storage basket.","Rain cover and carry bag included.","INMETRO certified, no. 001435/2022.","We sanitize it after every rental.","Rental Turtle note: ideal for walks along the beachfront and getting around by taxi or Uber: it weighs 8.25 kg and folds to 53 × 44 × 25 cm. It holds up to 15 kg; if your child is heavier, message us on WhatsApp and we'll suggest another option."]},"pros":{"pt":["Fechado, cabe no porta-malas do táxi ou do Uber e ocupa pouco espaço no apartamento.","Os amortecedores nas 4 rodas deixam o passeio mais suave nas pedras portuguesas de Copacabana e Ipanema.","A capota UV50+ protege do sol do Rio e a capa de chuva, das pancadas de verão.","Serve desde o primeiro dia: não precisa de outro carrinho para o recém-nascido."],"es":["Plegado, cabe en el maletero de un taxi o un Uber y ocupa poco en el apartamento.","La amortiguación en las 4 ruedas lo hace más suave sobre el empedrado de las aceras de Copacabana e Ipanema.","La capota UV50+ protege del sol de Río y el protector de lluvia, de los chaparrones de verano.","Sirve desde el primer día: no hace falta otro carrito para el recién nacido."],"en":["Folded, it fits in the trunk of a taxi or Uber and takes little space in your apartment.","Suspension on all 4 wheels smooths out the cobblestone sidewalks of Copacabana and Ipanema.","The UV50+ canopy shields your baby from the Rio sun, and the rain cover from summer showers.","Works from day one: no separate stroller needed for a newborn."]},"specs":{"pt":[{"label":"Peso da criança","value":"Do nascimento até 15 kg"},{"label":"Cinto","value":"5 pontos, regulável"},{"label":"Fechamento","value":"Automático"},{"label":"Rodas","value":"4 rodas com amortecedor"},{"label":"Freio","value":"Traseiro unificado"},{"label":"Assento e encosto","value":"Assento fixo, encosto reclinável"},{"label":"Capota","value":"Extensível, impermeável, UV50+"},{"label":"Medidas aberto","value":"97 × 76 × 44 cm aprox."},{"label":"Medidas fechado","value":"53 × 44 × 25 cm aprox."},{"label":"Peso do carrinho","value":"8,25 kg"},{"label":"Inclui","value":"Capa de chuva, bolsa para transporte, cesto e barra de proteção removível"},{"label":"Certificação","value":"INMETRO 001435/2022"},{"label":"Cor","value":"Hydra (turquesa)"}],"es":[{"label":"Peso del niño","value":"Desde el nacimiento hasta 15 kg"},{"label":"Arnés","value":"5 puntos, regulable"},{"label":"Plegado","value":"Automático"},{"label":"Ruedas","value":"4 ruedas con amortiguación"},{"label":"Freno","value":"Trasero unificado"},{"label":"Asiento y respaldo","value":"Asiento fijo, respaldo reclinable"},{"label":"Capota","value":"Extensible, impermeable, UV50+"},{"label":"Medidas abierto","value":"97 × 76 × 44 cm aprox."},{"label":"Medidas plegado","value":"53 × 44 × 25 cm aprox."},{"label":"Peso del carrito","value":"8,25 kg"},{"label":"Incluye","value":"Protector de lluvia, bolsa de transporte, cesta y barra de protección extraíble"},{"label":"Certificación","value":"INMETRO 001435/2022"},{"label":"Color","value":"Hydra (turquesa)"}],"en":[{"label":"Child weight","value":"From birth up to 15 kg"},{"label":"Harness","value":"5-point, adjustable"},{"label":"Fold","value":"Automatic"},{"label":"Wheels","value":"4 wheels with suspension"},{"label":"Brake","value":"Unified rear brake"},{"label":"Seat and backrest","value":"Fixed seat, reclining backrest"},{"label":"Canopy","value":"Extendable, waterproof, UV50+"},{"label":"Open dimensions","value":"approx. 97 × 76 × 44 cm"},{"label":"Folded dimensions","value":"approx. 53 × 44 × 25 cm"},{"label":"Stroller weight","value":"8.25 kg"},{"label":"Includes","value":"Rain cover, carry bag, basket and removable bumper bar"},{"label":"Certification","value":"INMETRO 001435/2022"},{"label":"Color","value":"Hydra (turquoise)"}]}},
@@ -1261,7 +1261,7 @@ class Component extends DCLogic {
       model:"Colchonete dobrável D'Bella for Baby",
       prosLabel:'Prós',
       longDesc:[
-        "Mais conforto para o seu bebê dormir bem no Rio. O colchonete dobrável D'Bella for Baby tem espuma D16 de 3 cm, macia e com bom apoio, no tamanho do berço portátil. A capa tem zíper, sai fácil e é lavável à máquina, e as espumas internas são removíveis e forradas. Entregamos higienizado no seu hotel ou Airbnb. Combine com o berço portátil no seu Pack Desconto.",
+        "Mais conforto para o seu bebê dormir bem no Rio. O colchonete dobrável D'Bella for Baby tem espuma D16 de 3 cm, macia e com bom apoio, no tamanho do berço portátil. A capa tem zíper, sai fácil e é lavável à máquina, e as espumas internas são removíveis e forradas. Entregamos higienizado no seu hotel ou Airbnb. Combine com o berço portátil no seu Kit Família.",
       ],
       pros:[
         'Espuma D16 com 3 cm de espessura: macia e com bom apoio',
@@ -1284,7 +1284,7 @@ class Component extends DCLogic {
       model:'Colchão Ortobom 7 cm',
       prosLabel:'Prós',
       longDesc:[
-        'Conforto e higiene para o sono do bebê no Rio. O colchão Ortobom tem 7 cm de espuma D18, firme e uniforme, sem molas. A capa é impermeável: protege contra escapes da fralda e é fácil de limpar. Também é antiácaro, antimofo, antibacteriano e hipoalergênico. Mede 90 × 60 cm e serve em berços e cercadinhos. Entregamos higienizado no seu hotel ou Airbnb. Combine com o berço portátil no seu Pack Desconto.',
+        'Conforto e higiene para o sono do bebê no Rio. O colchão Ortobom tem 7 cm de espuma D18, firme e uniforme, sem molas. A capa é impermeável: protege contra escapes da fralda e é fácil de limpar. Também é antiácaro, antimofo, antibacteriano e hipoalergênico. Mede 90 × 60 cm e serve em berços e cercadinhos. Entregamos higienizado no seu hotel ou Airbnb. Combine com o berço portátil no seu Kit Família.',
       ],
       pros:[
         'Espuma D18 de 7 cm: firme e uniforme, sem molas',
@@ -1601,7 +1601,7 @@ class Component extends DCLogic {
     colchonete: {
       en: {
         model:"D'Bella for Baby foldable mattress",
-        longDesc:["More comfort so your baby sleeps well in Rio. The D'Bella for Baby foldable mattress has 3 cm D16 foam, soft with good support, sized for the travel crib. The zippered cover comes off easily and is machine washable, and the inner foam pads are removable and lined. We deliver it sanitized to your hotel or Airbnb. Pair it with the travel crib in your Pack Discount."],
+        longDesc:["More comfort so your baby sleeps well in Rio. The D'Bella for Baby foldable mattress has 3 cm D16 foam, soft with good support, sized for the travel crib. The zippered cover comes off easily and is machine washable, and the inner foam pads are removable and lined. We deliver it sanitized to your hotel or Airbnb. Pair it with the travel crib in your Family Kit."],
         pros:[
           '3 cm thick D16 foam: soft with good support',
           'Foldable: easy to carry and store',
@@ -1621,7 +1621,7 @@ class Component extends DCLogic {
       },
       es: {
         model:"Colchoneta plegable D'Bella for Baby",
-        longDesc:["Más comodidad para que tu bebé duerma bien en Río. La colchoneta plegable D'Bella for Baby tiene espuma D16 de 3 cm, suave y con buen soporte, del tamaño de la cuna de viaje. La funda tiene cremallera, se quita fácilmente y se puede lavar a máquina, y las espumas interiores son extraíbles y forradas. La entregamos higienizada en tu hotel o Airbnb. Combínala con la cuna de viaje en tu Pack Descuento."],
+        longDesc:["Más comodidad para que tu bebé duerma bien en Río. La colchoneta plegable D'Bella for Baby tiene espuma D16 de 3 cm, suave y con buen soporte, del tamaño de la cuna de viaje. La funda tiene cremallera, se quita fácilmente y se puede lavar a máquina, y las espumas interiores son extraíbles y forradas. La entregamos higienizada en tu hotel o Airbnb. Combínala con la cuna de viaje en tu Kit Familia."],
         pros:[
           'Espuma D16 de 3 cm de grosor: suave y con buen soporte',
           'Plegable: fácil de llevar y de guardar',
@@ -1643,7 +1643,7 @@ class Component extends DCLogic {
     colchao: {
       en: {
         model:'Ortobom 7 cm Mattress',
-        longDesc:["Comfort and hygiene for your baby's sleep in Rio. This Ortobom mattress has 7 cm of D18 foam, firm and even, with no springs. The waterproof cover protects against diaper leaks and is easy to clean. It's also dust-mite resistant, mold resistant, antibacterial and hypoallergenic. It measures 90 × 60 cm and fits cribs and playpens. We deliver it sanitized to your hotel or Airbnb. Add it to your Pack Discount together with the travel crib."],
+        longDesc:["Comfort and hygiene for your baby's sleep in Rio. This Ortobom mattress has 7 cm of D18 foam, firm and even, with no springs. The waterproof cover protects against diaper leaks and is easy to clean. It's also dust-mite resistant, mold resistant, antibacterial and hypoallergenic. It measures 90 × 60 cm and fits cribs and playpens. We deliver it sanitized to your hotel or Airbnb. Add it to your Family Kit together with the travel crib."],
         pros:[
           '7 cm D18 foam: firm and even, no springs',
           'Waterproof cover: protects against leaks and is easy to clean',
@@ -1663,7 +1663,7 @@ class Component extends DCLogic {
       },
       es: {
         model:'Colchón Ortobom 7 cm',
-        longDesc:['Comodidad e higiene para el sueño del bebé en Río. El colchón Ortobom tiene 7 cm de espuma D18, firme y uniforme, sin resortes. La funda es impermeable: protege de los escapes del pañal y es fácil de limpiar. Además es antiácaros, antimoho, antibacteriano e hipoalergénico. Mide 90 × 60 cm y sirve para cunas y corralitos. Te lo entregamos higienizado en tu hotel o Airbnb. Combínalo con la cuna de viaje en tu Pack Descuento.'],
+        longDesc:['Comodidad e higiene para el sueño del bebé en Río. El colchón Ortobom tiene 7 cm de espuma D18, firme y uniforme, sin resortes. La funda es impermeable: protege de los escapes del pañal y es fácil de limpiar. Además es antiácaros, antimoho, antibacteriano e hipoalergénico. Mide 90 × 60 cm y sirve para cunas y corralitos. Te lo entregamos higienizado en tu hotel o Airbnb. Combínalo con la cuna de viaje en tu Kit Familia.'],
         pros:[
           'Espuma D18 de 7 cm: firme y uniforme, sin resortes',
           'Funda impermeable: protege de los escapes y es fácil de limpiar',
@@ -1697,6 +1697,8 @@ class Component extends DCLogic {
       a:{ pt:'Sempre. Limpeza a fundo e a vapor entre cada locação. Chega tudo pronto para usar. Pode confiar.', en:'Always. Deep steam cleaning between every rental. It arrives ready to use. You can count on it.', es:'Siempre. Limpieza a fondo y al vapor entre cada alquiler. Llega todo listo para usar. Puedes confiar.' } },
     { q:{ pt:'Posso cancelar a reserva?', en:'Can I cancel my booking?', es:'¿Puedo cancelar la reserva?' },
       a:{ pt:'Sim — escreva para nós por e-mail ou WhatsApp o quanto antes e cancelamos sua reserva sem custo.', en:'Yes — email or WhatsApp us as soon as possible and we\u2019ll cancel your booking at no cost.', es:'Sí — escríbenos por email o WhatsApp lo antes posible y cancelamos tu reserva sin costo.' } },
+    { q:{ pt:'Tem desconto para alugar vários produtos?', en:'Is there a discount for renting several items?', es:'¿Hay descuento si alquilo varios productos?' },
+      a:{ pt:'Sim. Se o aluguel somar R$500 ou mais (sem contar a entrega), você ganha 5% de desconto. Vale para qualquer combinação de produtos e de dias, e o desconto entra sozinho no carrinho. Monte o seu na página Kit Família.', en:'Yes. If your rental comes to R$500 or more (excluding delivery), you get 5% off. It works with any combination of items and days, and it is applied automatically in the cart. Build yours on the Family Kit page.', es:'Sí. Si el alquiler suma R$500 o más (sin contar la entrega), tienes un 5% de descuento. Vale para cualquier combinación de productos y de días, y se aplica solo en el carrito. Arma el tuyo en la página Kit Familia.' } },
   ];
 
   REVIEWS = [
@@ -2010,7 +2012,7 @@ class Component extends DCLogic {
     }).filter(Boolean);
     const cartTooLong = cartItems.some(c=>c.tooLong);
     const __gross = this.r2(cartItems.reduce((s,p)=>s+p.lineNum,0));
-    const cartPackPct = this.packPctFor((this.state.cart||[]).filter(l=>this.PRODUCTS.some(x=>x.id===l.id)).reduce((s,l)=>s+(l.packPrice!=null?(l.packQty||1):1),0));
+    const cartPackPct = this.packPctFor(__gross);
     const __disc = this.r2(__gross*cartPackPct/100);
     const cartSubtotal = this.money(__gross, lang);
     const __raw3 = this.r2(cartItems.reduce((s,p)=>s+(p.rawNum||0),0));
@@ -2026,7 +2028,7 @@ class Component extends DCLogic {
         : lng==='es' ? (p.name+' — '+p.dateRange+' ('+p.days+' días) — R$'+p.avgDay+'/día — R$'+p.lineTotal)
         : (p.name+' — '+p.dateRange+' ('+p.days+' dias) — R$'+p.avgDay+'/dia — R$'+p.lineTotal);
       return label;
-    }).join('\n')+(cartPackPct>0 ? '\n'+(lng==='en'?'Pack Discount':lng==='es'?'Pack Descuento':'Pack Desconto')+' −'+cartPackPct+'%: −R$'+this.money(__disc,lng) : '');
+    }).join('\n')+(cartPackPct>0 ? '\n'+(lng==='en'?cartPackPct+'% discount':lng==='es'?'Descuento del '+cartPackPct+'%':'Desconto de '+cartPackPct+'%')+': −R$'+this.money(__disc,lng) : '');
     const cartWa = this.waLink(L('Olá! Quero reservar na Rental Turtle:\n'+cartLinesText('pt')+'\nEntrega e coleta: R$'+zoneFee+'\nTotal: R$'+cartTotal+'.','Hi! I\u2019d like to book with Rental Turtle:\n'+cartLinesText('en')+'\nDelivery & pickup: R$'+zoneFee+'\nTotal: R$'+cartTotal+'.','¡Hola! Quiero reservar en Rental Turtle:\n'+cartLinesText('es')+'\nEntrega y recogida: R$'+zoneFee+'\nTotal: R$'+cartTotal+'.'));
     const { customerName, customerSurname, customerEmail, customerCountry, locationType, locationReference, deliveryTime, pickupTime, paymentMethod, referralSource } = this.state;
     const locOk = (isAirport || isDep) ? true : !!(locationType && (locationReference||'').trim());
@@ -2300,7 +2302,7 @@ class Component extends DCLogic {
 
     return {
       cartRemovedNotice: !!this.state.cartRemovedNotice,
-      cartHasPack: cartPackPct>0, cartPackLabel: L('Pack Desconto','Pack Discount','Pack Descuento')+' −'+cartPackPct+'%', cartPackDiscount: this.money(__disc,lang), cartTooLong,
+      cartHasPack: cartPackPct>0, cartPackLabel: L('Desconto de '+cartPackPct+'% (a partir de R$500)', cartPackPct+'% discount (from R$500)', 'Descuento del '+cartPackPct+'% (a partir de R$500)'), cartPackDiscount: this.money(__disc,lang), cartTooLong,
       waLongHref: this.waLink(L('Olá Rental Turtle 🐢 Quero informações para alugar equipamento de bebê no Rio.','Hi Rental Turtle 🐢 I\u2019d like info about renting baby gear in Rio.','Hola Rental Turtle 🐢 Quiero información para alquilar equipo de bebé en Río.')),
       t,
       showPromo: (this.props.showPromoBar ?? true),
